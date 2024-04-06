@@ -47,9 +47,9 @@ function dataPush(sheetid, seed, result, name) {
 
 function getSheetID() {
   let Sheets = Array.from(Application.Sheet.GetSheets())
-  let id = Sheets.find(s => s.name === '园艺统计表').id
-  if (id === undefined) id = sheetCreate()
-  return id;
+  let sheet = Sheets.find(s => s.name === '园艺统计表')
+  if (sheet) return sheet.id
+  return sheetCreate()
 }
 
 function sheetCreate() {
